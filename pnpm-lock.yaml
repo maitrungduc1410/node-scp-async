@@ -201,8 +201,8 @@ importers:
         specifier: ^12.0.0
         version: 12.4.1
       node-ssh:
-        specifier: ^13.2.1
-        version: 13.2.1
+        specifier: ^14.0.0
+        version: 14.0.0(@types/ssh2@1.15.6)
       publint:
         specifier: ^0.3.24
         version: 0.3.25
@@ -2330,10 +2330,6 @@ packages:
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
 
-  make-dir@3.1.0:
-    resolution: {integrity: sha512-g3FeP20LNwhALb/6Cz6Dd4F2ngze0jz7tbzrD2wAV+o9FeNHe4rL+yK2md0J/fiSf1sa1ADhXqi5+oVwOM/eGw==}
-    engines: {node: '>=8'}
-
   mark.js@8.11.1:
     resolution: {integrity: sha512-1I+1qpDt4idfgLQG+BNWmrqku+7/2bi5nLf4YwF8y8zXvmfiTBY3PV3ZibfrjBueCByROpuBjLLFCajqkgYoLQ==}
 
@@ -2434,9 +2430,14 @@ packages:
     resolution: {integrity: sha512-Z3lTE9pLaJF47NyMhd4ww1yFTAP8YhYI8SleJiHzM46Fgpm5cnNzSl9XfzFNqbaz+VlJrIj3fXQ4DeN1Rjm6cw==}
     engines: {node: '>=18'}
 
-  node-ssh@13.2.1:
-    resolution: {integrity: sha512-rfl4GWMygQfzlExPkQ2LWyya5n2jOBm5vhEnup+4mdw7tQhNpJWbP5ldr09Jfj93k5SfY5lxcn8od5qrQ/6mBg==}
-    engines: {node: '>= 10'}
+  node-ssh@14.0.0:
+    resolution: {integrity: sha512-sjEEj7/kEUKSXT9mJ8u21GUQZj0d+MQIc4kjsKMzgUsxubZKpOn0ca9tzb7z50vNAfTMRt916Nf9dtbL4nI2rg==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@types/ssh2': ^1.11.2
+    peerDependenciesMeta:
+      '@types/ssh2':
+        optional: true
 
   normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
@@ -2659,10 +2660,6 @@ packages:
 
   search-insights@2.17.3:
     resolution: {integrity: sha512-RQPdCYTa8A68uM2jwxoY842xDhvx3E5LFL1LxvxCNMev4o5mLuokczhzjAgGwUZBAmOKZknArSxLKmXtIi2AxQ==}
-
-  semver@6.3.1:
-    resolution: {integrity: sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==}
-    hasBin: true
 
   semver@7.8.5:
     resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
@@ -5126,10 +5123,6 @@ snapshots:
       '@babel/types': 7.29.8
       source-map-js: 1.3.0
 
-  make-dir@3.1.0:
-    dependencies:
-      semver: 6.3.1
-
   mark.js@8.11.1: {}
 
   markdown-it@14.3.4:
@@ -5256,14 +5249,14 @@ snapshots:
       emojilib: 2.4.0
       skin-tone: 2.0.0
 
-  node-ssh@13.2.1:
+  node-ssh@14.0.0(@types/ssh2@1.15.6):
     dependencies:
-      is-stream: 2.0.1
-      make-dir: 3.1.0
       sb-promise-queue: 2.1.1
       sb-scandir: 3.1.1
       shell-escape: 0.2.0
       ssh2: 1.17.0
+    optionalDependencies:
+      '@types/ssh2': 1.15.6
 
   normalize-path@3.0.0: {}
 
@@ -5542,8 +5535,6 @@ snapshots:
       sb-promise-queue: 2.1.1
 
   search-insights@2.17.3: {}
-
-  semver@6.3.1: {}
 
   semver@7.8.5: {}
 
